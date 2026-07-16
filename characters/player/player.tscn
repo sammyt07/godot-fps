@@ -1,0 +1,489 @@
+[gd_scene format=3 uid="uid://dcj52l55sa2br"]
+
+[ext_resource type="Script" uid="uid://c24wvoq0igk2v" path="res://characters/player/player.gd" id="1_508ok"]
+[ext_resource type="PackedScene" uid="uid://cmmshex06814i" path="res://characters/character_mover.tscn" id="2_exd8k"]
+[ext_resource type="Script" uid="uid://nmcupylrt57x" path="res://characters/player/weapon_manager.gd" id="2_ixbpm"]
+[ext_resource type="Script" uid="uid://m47ymonka1w4" path="res://characters/character_mover.gd" id="3_5dc8e"]
+[ext_resource type="PackedScene" uid="uid://gkb7k6u8ucd1" path="res://weapons/assets/machinegun.glb" id="3_c6leb"]
+[ext_resource type="PackedScene" uid="uid://16sjtjg6kf77" path="res://characters/health_manager.tscn" id="4_5dc8e"]
+[ext_resource type="Script" uid="uid://d252546wapee8" path="res://weapons/weapon.gd" id="4_on558"]
+[ext_resource type="PackedScene" uid="uid://b8drckgc1wuc7" path="res://weapons/assets/machete.glb" id="5_dirf7"]
+[ext_resource type="PackedScene" uid="uid://c0jtefxtgdo6g" path="res://effects/muzzle_flash/muzzle_flash.tscn" id="6_gqopd"]
+[ext_resource type="PackedScene" uid="uid://boc8om7yekl45" path="res://effects/muzzle_flash/assets/muzzleflash1.glb" id="6_icpky"]
+[ext_resource type="PackedScene" uid="uid://d1x0fu31qn15x" path="res://weapons/bullet_emitters/area_damage_emitter.tscn" id="6_kyfeq"]
+[ext_resource type="PackedScene" uid="uid://b8qf5nv72efk2" path="res://weapons/bullet_emitters/bullet_emitter.tscn" id="7_gqopd"]
+[ext_resource type="PackedScene" uid="uid://byr0n8blbthvl" path="res://weapons/assets/shotgun.glb" id="7_rpf03"]
+[ext_resource type="PackedScene" uid="uid://cb5ujd006af0f" path="res://weapons/bullet_emitters/hit_scan_bullet_emitter.tscn" id="8_3t07l"]
+[ext_resource type="Texture2D" uid="uid://cqjonglj8k1rl" path="res://weapons/crosshairs/crosshair001.png" id="8_7b6hw"]
+[ext_resource type="PackedScene" uid="uid://whw6sqblhcm2" path="res://weapons/assets/rocketlauncher.glb" id="8_x5dtk"]
+[ext_resource type="PackedScene" uid="uid://ba531m0km6pto" path="res://effects/muzzle_flash/assets/muzzleflash3.glb" id="10_58jvb"]
+[ext_resource type="Texture2D" uid="uid://cr8vkcnt2ll6k" path="res://weapons/crosshairs/crosshair065.png" id="12_4cx7u"]
+[ext_resource type="Script" uid="uid://crek8nbmt8npn" path="res://weapons/bullet_emitters/bullet_emitter.gd" id="12_8l73k"]
+[ext_resource type="PackedScene" uid="uid://bhiw2d4qm43bl" path="res://weapons/bullet_emitters/burst_emitter.tscn" id="13_d2agh"]
+[ext_resource type="PackedScene" uid="uid://bdjog2usfd5le" path="res://weapons/bullet_emitters/spray_emitter.tscn" id="14_fpo3a"]
+[ext_resource type="Script" uid="uid://dcid10opensyx" path="res://weapons/bullet_emitters/spray_emitter.gd" id="15_fpo3a"]
+[ext_resource type="PackedScene" uid="uid://mxjtmlhlkpyf" path="res://effects/muzzle_flash/assets/muzzleflash2.glb" id="18_5mkjs"]
+[ext_resource type="Texture2D" uid="uid://dwpsie7h5q1hp" path="res://weapons/crosshairs/crosshair066.png" id="19_4cx7u"]
+[ext_resource type="PackedScene" uid="uid://cq66pv6vd15u8" path="res://weapons/bullet_emitters/projectile_emitter.tscn" id="19_yybc7"]
+[ext_resource type="Texture2D" uid="uid://dume4hpkgp0yj" path="res://weapons/crosshairs/crosshair026.png" id="20_lv4bx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lscxi"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lscxi"]
+
+[sub_resource type="Animation" id="Animation_rpf03"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:quaternion")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_x5dtk"]
+resource_name = "attack"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-0.024035834, -0.029127197, -0.19428739), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:quaternion")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(0.18449569, -0.03366191, -0.17630582, 0.96630454), Quaternion(-0.7048036, 0.31165895, -0.058228206, 0.6346102), Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"actually_attack"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3t07l"]
+_data = {
+&"RESET": SubResource("Animation_rpf03"),
+&"attack": SubResource("Animation_x5dtk")
+}
+
+[sub_resource type="Animation" id="Animation_on558"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3t07l"]
+resource_name = "attack"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.08240867)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_on558"]
+_data = {
+&"RESET": SubResource("Animation_on558"),
+&"attack": SubResource("Animation_3t07l")
+}
+
+[sub_resource type="Animation" id="Animation_gqopd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:quaternion")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_icpky"]
+resource_name = "attack"
+length = 0.55
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.2518, 0.35, 0.45, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.13848096), Vector3(0, 0, 0.13848096), Vector3(0, 0, -0.04400471), Vector3(0, -0.15581164, -0.04398851), Vector3(0, 0, -0.04400471), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:quaternion")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2518, 0.35, 0.45, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(-0.054388393, 0, 0, 0.9985199), Quaternion(0.70707005, 0, 0, 0.7071435), Quaternion(0.70707005, 0, 0, 0.7071435), Quaternion(0.70707005, 0, 0, 0.7071435), Quaternion(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_58jvb"]
+_data = {
+&"RESET": SubResource("Animation_gqopd"),
+&"attack": SubResource("Animation_icpky")
+}
+
+[sub_resource type="Animation" id="Animation_8l73k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_58jvb"]
+resource_name = "attack"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.12606114), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8l73k"]
+_data = {
+&"RESET": SubResource("Animation_8l73k"),
+&"attack": SubResource("Animation_58jvb")
+}
+
+[sub_resource type="Animation" id="Animation_4cx7u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Weapons:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w53g3"]
+resource_name = "moving"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Weapons:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.17275411, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e0pgg"]
+_data = {
+&"RESET": SubResource("Animation_4cx7u"),
+&"moving": SubResource("Animation_w53g3")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=1883917618]
+collision_layer = 6
+collision_mask = 3
+script = ExtResource("1_508ok")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=498780244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lscxi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=627981714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_lscxi")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1262154423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="FirePoint" type="Node3D" parent="Camera3D" unique_id=262984830]
+unique_name_in_owner = true
+
+[node name="WeaponManager" type="Node3D" parent="Camera3D" unique_id=413810411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.154, -0.262, -0.412)
+script = ExtResource("2_ixbpm")
+
+[node name="Weapons" type="Node3D" parent="Camera3D/WeaponManager" unique_id=256241850]
+
+[node name="Machete" type="Node3D" parent="Camera3D/WeaponManager/Weapons" unique_id=527196252]
+script = ExtResource("4_on558")
+automatic = true
+damage = 15
+ammo = -1
+attack_rate = 0.3
+animation_controlled_attack = true
+
+[node name="Graphics" type="Node3D" parent="Camera3D/WeaponManager/Weapons/Machete" unique_id=438864386]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000002, 0, 0, 0)
+rotation_edit_mode = 1
+
+[node name="Machete" parent="Camera3D/WeaponManager/Weapons/Machete/Graphics" unique_id=48012837 instance=ExtResource("5_dirf7")]
+transform = Transform3D(0.43514025, 0, 0, 0, 0.43514025, 0, 0, 0, 0.43514025, 0.22496462, -0.2754681, -0.23255503)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/WeaponManager/Weapons/Machete/Graphics" unique_id=1228046975]
+libraries/ = SubResource("AnimationLibrary_3t07l")
+autoplay = &"RESET"
+
+[node name="BulletEmitter" parent="Camera3D/WeaponManager/Weapons/Machete" unique_id=809283511 instance=ExtResource("7_gqopd")]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1.0000002, 0.22456366, 0, -0.2254227)
+
+[node name="AreaDamageEmitter" parent="Camera3D/WeaponManager/Weapons/Machete/BulletEmitter" unique_id=1473935953 instance=ExtResource("6_kyfeq")]
+offset_by_radius = true
+
+[node name="HitScanBulletEmitter" parent="Camera3D/WeaponManager/Weapons/Machete/BulletEmitter" unique_id=1324610991 instance=ExtResource("8_3t07l")]
+only_hit_environment = true
+
+[node name="RayCast3D" parent="Camera3D/WeaponManager/Weapons/Machete/BulletEmitter/HitScanBulletEmitter" index="0" unique_id=1490697586]
+target_position = Vector3(0, 0, -2)
+
+[node name="Crosshairs" type="TextureRect" parent="Camera3D/WeaponManager/Weapons/Machete" unique_id=616491532]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("8_7b6hw")
+
+[node name="MachineGun" type="Node3D" parent="Camera3D/WeaponManager/Weapons" unique_id=457187098]
+visible = false
+script = ExtResource("4_on558")
+automatic = true
+attack_rate = 0.1
+
+[node name="Graphics" type="Node3D" parent="Camera3D/WeaponManager/Weapons/MachineGun" unique_id=140269711]
+
+[node name="MachineGun" parent="Camera3D/WeaponManager/Weapons/MachineGun/Graphics" unique_id=670024902 instance=ExtResource("3_c6leb")]
+transform = Transform3D(0.41995487, 0, 0, 0, 0.41995487, 0, 0, 0, 0.41995487, 0.20785844, -0.021856308, -0.103651285)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/WeaponManager/Weapons/MachineGun/Graphics" unique_id=665381103]
+libraries/ = SubResource("AnimationLibrary_on558")
+autoplay = &"RESET"
+
+[node name="MuzzleFlash" parent="Camera3D/WeaponManager/Weapons/MachineGun/Graphics" unique_id=814780897 instance=ExtResource("6_gqopd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20059383, 0.11346853, -0.8195311)
+
+[node name="muzzleflash1" parent="Camera3D/WeaponManager/Weapons/MachineGun/Graphics/MuzzleFlash" unique_id=58017080 instance=ExtResource("6_icpky")]
+transform = Transform3D(-0.41995487, 0, -6.341142e-08, 0, 0.41995487, 0, 6.341142e-08, 0, -0.41995487, 0, 0, 0)
+
+[node name="BulletEmitter" parent="Camera3D/WeaponManager/Weapons/MachineGun" unique_id=77213365 instance=ExtResource("7_gqopd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13648725, 0, 0)
+
+[node name="HitScanBulletEmitter" parent="Camera3D/WeaponManager/Weapons/MachineGun/BulletEmitter" unique_id=362654801 instance=ExtResource("8_3t07l")]
+
+[node name="Crosshairs" type="TextureRect" parent="Camera3D/WeaponManager/Weapons/MachineGun" unique_id=363290591]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("12_4cx7u")
+
+[node name="Shotgun" type="Node3D" parent="Camera3D/WeaponManager/Weapons" unique_id=1577304823]
+visible = false
+script = ExtResource("4_on558")
+attack_rate = 0.8
+
+[node name="Graphics" type="Node3D" parent="Camera3D/WeaponManager/Weapons/Shotgun" unique_id=654822880]
+rotation_edit_mode = 1
+
+[node name="MuzzleFlash" parent="Camera3D/WeaponManager/Weapons/Shotgun/Graphics" unique_id=776953608 instance=ExtResource("6_gqopd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.55111367)
+
+[node name="muzzleflash3" parent="Camera3D/WeaponManager/Weapons/Shotgun/Graphics/MuzzleFlash" unique_id=1436114966 instance=ExtResource("10_58jvb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.07574964, 0.078704834, 0.04815673)
+
+[node name="Shotgun" parent="Camera3D/WeaponManager/Weapons/Shotgun/Graphics" unique_id=1609396009 instance=ExtResource("7_rpf03")]
+transform = Transform3D(0.41638762, 0, 0, 0, 0.41638762, 0, 0, 0, 0.41638762, 0.08416748, 0.0058584213, 0.27144015)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/WeaponManager/Weapons/Shotgun/Graphics" unique_id=1538912803]
+libraries/ = SubResource("AnimationLibrary_58jvb")
+autoplay = &"RESET"
+
+[node name="BulletEmitter" type="Node3D" parent="Camera3D/WeaponManager/Weapons/Shotgun" unique_id=387493434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07148385, 0.06981528, -0.02464515)
+script = ExtResource("12_8l73k")
+metadata/_custom_type_script = "uid://crek8nbmt8npn"
+
+[node name="BurstEmitter" parent="Camera3D/WeaponManager/Weapons/Shotgun/BulletEmitter" unique_id=1606646757 instance=ExtResource("13_d2agh")]
+
+[node name="SprayEmitter" parent="Camera3D/WeaponManager/Weapons/Shotgun/BulletEmitter/BurstEmitter" unique_id=649015773 instance=ExtResource("14_fpo3a")]
+script = ExtResource("15_fpo3a")
+
+[node name="HitScanBulletEmitter" parent="Camera3D/WeaponManager/Weapons/Shotgun/BulletEmitter/BurstEmitter/SprayEmitter" unique_id=1824589595 instance=ExtResource("8_3t07l")]
+
+[node name="Crosshairs" type="TextureRect" parent="Camera3D/WeaponManager/Weapons/Shotgun" unique_id=1222961968]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("19_4cx7u")
+
+[node name="RocketLauncher" type="Node3D" parent="Camera3D/WeaponManager/Weapons" unique_id=1265498460]
+visible = false
+script = ExtResource("4_on558")
+damage = 40
+
+[node name="Graphics" type="Node3D" parent="Camera3D/WeaponManager/Weapons/RocketLauncher" unique_id=581518514]
+rotation_edit_mode = 1
+
+[node name="RocketLauncher" parent="Camera3D/WeaponManager/Weapons/RocketLauncher/Graphics" unique_id=1976396493 instance=ExtResource("8_x5dtk")]
+transform = Transform3D(0.40101162, 0, 0, 0, 0.40101162, 0, 0, 0, 0.40101162, 0.23465121, -0.15821695, -0.0659464)
+
+[node name="muzzleflash2" parent="Camera3D/WeaponManager/Weapons/RocketLauncher/Graphics/RocketLauncher" unique_id=1041843645 instance=ExtResource("18_5mkjs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.5431062, -1.6650211)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/WeaponManager/Weapons/RocketLauncher/Graphics" unique_id=1335528271]
+libraries/ = SubResource("AnimationLibrary_8l73k")
+autoplay = &"RESET"
+
+[node name="BulletEmitter" parent="Camera3D/WeaponManager/Weapons/RocketLauncher" unique_id=1035257796 instance=ExtResource("7_gqopd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24559808, 0.055481672, 0)
+
+[node name="ProjectileEmitter" parent="Camera3D/WeaponManager/Weapons/RocketLauncher/BulletEmitter" unique_id=635731290 instance=ExtResource("19_yybc7")]
+
+[node name="Crosshairs" type="TextureRect" parent="Camera3D/WeaponManager/Weapons/RocketLauncher" unique_id=882191514]
+offset_left = 541.0
+offset_top = 286.0
+offset_right = 613.0
+offset_bottom = 358.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("20_lv4bx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/WeaponManager" unique_id=243234905]
+libraries/ = SubResource("AnimationLibrary_e0pgg")
+
+[node name="CharacterMover" parent="." unique_id=799451036 instance=ExtResource("2_exd8k")]
+script = ExtResource("3_5dc8e")
+
+[node name="HealthManager" parent="." unique_id=185238579 instance=ExtResource("4_5dc8e")]
+
+[connection signal="moved" from="CharacterMover" to="Camera3D/WeaponManager" method="update_animation"]
+
+[editable path="Camera3D/WeaponManager/Weapons/Machete/BulletEmitter/HitScanBulletEmitter"]

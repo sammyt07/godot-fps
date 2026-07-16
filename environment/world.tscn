@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cwa5xxpjhr5y4"]
+
+[ext_resource type="PackedScene" uid="uid://dyglgptdxftc1" path="res://environment/sand.tscn" id="1_sf4n2"]
+[ext_resource type="PackedScene" uid="uid://dnykeh1nf7vrj" path="res://environment/rock_pillar.tscn" id="2_wpdqf"]
+[ext_resource type="PackedScene" uid="uid://2c340548g4o0" path="res://environment/rock_cliff.tscn" id="3_na063"]
+[ext_resource type="PackedScene" uid="uid://bt6w8u30nuihw" path="res://environment/rock_boulder.tscn" id="4_ktyio"]
+[ext_resource type="PackedScene" uid="uid://dcj52l55sa2br" path="res://characters/player/player.tscn" id="5_wpdqf"]
+[ext_resource type="Script" uid="uid://bl0kkm2kyt3tr" path="res://test/test_bullet_hit_effect_spawn.gd" id="6_na063"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l2yi7"]
+
+[sub_resource type="Sky" id="Sky_3b2al"]
+sky_material = SubResource("ProceduralSkyMaterial_l2yi7")
+
+[sub_resource type="Environment" id="Environment_lscxi"]
+background_mode = 2
+sky = SubResource("Sky_3b2al")
+
+[node name="World" type="Node3D" unique_id=466602247]
+
+[node name="Environment" type="Node3D" parent="." unique_id=350819635]
+
+[node name="RockBoulder3" parent="Environment" unique_id=1690936083 instance=ExtResource("4_ktyio")]
+transform = Transform3D(0.8745145, -0.2013887, 0.44121, -0.042076968, -0.93778735, -0.3446498, 0.48317018, 0.28283662, -0.8285825, 28.5542, -0.06271982, 20.919552)
+
+[node name="RockPillar4" parent="Environment" unique_id=1252242094 instance=ExtResource("2_wpdqf")]
+transform = Transform3D(0.05906546, 0, -0.9982544, 0, 1, 0, 0.9982544, 0, 0.05906546, 2.22962, 0, 33.877716)
+
+[node name="RockPillar3" parent="Environment" unique_id=276486011 instance=ExtResource("2_wpdqf")]
+transform = Transform3D(-0.43883, 0, -0.8985706, 0, 1, 0, 0.8985706, 0, -0.43883, -3.7697573, 0, 51.23088)
+
+[node name="RockPillar2" parent="Environment" unique_id=1101428164 instance=ExtResource("2_wpdqf")]
+transform = Transform3D(0.5417314, 0, -0.8405517, 0, 1, 0, 0.8405517, 0, 0.5417314, 15.511063, 0, 54.088722)
+
+[node name="Sand7" parent="Environment" unique_id=2113770348 instance=ExtResource("1_sf4n2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 10, 0, 50)
+
+[node name="Sand6" parent="Environment" unique_id=359473751 instance=ExtResource("1_sf4n2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 50, 0, 50)
+
+[node name="Sand5" parent="Environment" unique_id=204945806 instance=ExtResource("1_sf4n2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 50, 0, 10)
+
+[node name="Sand4" parent="Environment" unique_id=1269632464 instance=ExtResource("1_sf4n2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="Sand2" parent="Environment" unique_id=1770493603 instance=ExtResource("1_sf4n2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+
+[node name="Sand3" parent="Environment" unique_id=168821195 instance=ExtResource("1_sf4n2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
+
+[node name="Sand" parent="Environment" unique_id=923643140 instance=ExtResource("1_sf4n2")]
+
+[node name="RockPillar" parent="Environment" unique_id=792255600 instance=ExtResource("2_wpdqf")]
+transform = Transform3D(0.8779896, 0, -0.47867975, 0, 1, 0, 0.47867975, 0, 0.8779896, 55.7274, 0, 4.479868)
+
+[node name="RockCliff" parent="Environment" unique_id=606235350 instance=ExtResource("3_na063")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40286875, 0, -0.37111282)
+
+[node name="RockBoulder" parent="Environment" unique_id=1544120601 instance=ExtResource("4_ktyio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.594074, 0, 13.349144)
+
+[node name="RockCliff2" parent="Environment" unique_id=352842931 instance=ExtResource("3_na063")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.17504, 0, 65.28197)
+
+[node name="RockBoulder2" parent="Environment" unique_id=1109964078 instance=ExtResource("4_ktyio")]
+transform = Transform3D(0.8922729, -0.34267733, -0.29397503, -0.106532596, 0.4729352, -0.87463313, 0.4387481, 0.8117294, 0.38548094, 26.687199, 0, 7.971653)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1713782939]
+environment = SubResource("Environment_lscxi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1526151740]
+transform = Transform3D(-2.9244049e-08, 0.95749056, 0.28846467, 0.4698919, -0.25463465, 0.8451999, 0.882724, 0.13554724, -0.44991705, 39.043564, 11.36248, 35.67449)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1883917618 instance=ExtResource("5_wpdqf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.45739, 0, 30.744028)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=963713524]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 47.45739, 0.7614689, 25.394768)
+script = ExtResource("6_na063")

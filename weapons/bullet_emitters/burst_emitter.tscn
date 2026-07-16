@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bhiw2d4qm43bl"]
+
+[ext_resource type="Script" uid="uid://caknjf07oynfa" path="res://weapons/bullet_emitters/burst_emitter.gd" id="1_3kh5d"]
+
+[node name="BurstEmitter" type="Node3D" unique_id=1606646757]
+script = ExtResource("1_3kh5d")
